@@ -3,188 +3,354 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Крестики-нолики</title>
+  <title>Robux Shop — Демо</title>
   <style>
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #1e1e2e;
+      background: #121215;
       color: #fff;
+      padding-bottom: 90px;
     }
 
-    h1 {
-      margin: 0 0 16px;
-      font-size: 28px;
-      font-weight: 600;
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: #1b1b20;
+      border-bottom: 1px solid #2a2a32;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    #status {
-      margin-bottom: 20px;
+    .logo {
       font-size: 20px;
-      min-height: 28px;
+      font-weight: 800;
+      color: #00b06f;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      background: #2a2a32;
+      color: #aaa;
+      padding: 3px 8px;
+      border-radius: 99px;
       font-weight: 500;
     }
 
-    #board {
-      display: grid;
-      grid-template-columns: repeat(3, 100px);
-      grid-template-rows: repeat(3, 100px);
-      gap: 8px;
-      background: #313244;
-      padding: 8px;
-      border-radius: 12px;
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
     }
 
-    .cell {
-      background: #45475a;
-      border: none;
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #9a9aa8;
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #1b1b20;
+      border: 1px solid #2a2a32;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #00b06f;
+    }
+
+    .robux-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 12px;
+      background: #00b06f;
       border-radius: 8px;
-      font-size: 48px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.1s;
       display: flex;
       align-items: center;
       justify-content: center;
-      user-select: none;
+      font-weight: 900;
+      font-size: 20px;
+      color: #121215;
+      transform: rotate(45deg);
     }
 
-    .cell:hover:not(:disabled) {
-      background: #585b70;
+    .robux-icon span {
+      transform: rotate(-45deg);
     }
 
-    .cell:active:not(:disabled) {
-      transform: scale(0.96);
+    .amount {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
 
-    .cell.x { color: #89b4fa; }
-    .cell.o { color: #f38ba8; }
-
-    .cell.win {
-      background: #a6e3a1;
-      color: #1e1e2e;
+    .bonus {
+      font-size: 12px;
+      color: #00b06f;
+      min-height: 18px;
+      margin-bottom: 14px;
     }
 
-    .cell:disabled { cursor: default; }
-
-    #reset {
-      margin-top: 24px;
-      padding: 12px 28px;
+    .price {
       font-size: 16px;
       font-weight: 600;
-      background: #89b4fa;
-      color: #1e1e2e;
+      color: #c8c8d4;
+      margin-bottom: 12px;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 10px;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
+      background: #00b06f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
       transition: background 0.15s;
     }
 
-    #reset:hover { background: #b4befe; }
-    #reset:active { transform: scale(0.97); }
+    .buy-btn:hover { background: #00cf82; }
+    .buy-btn:active { transform: scale(0.97); }
+
+    .cart-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1b1b20;
+      border-top: 1px solid #2a2a32;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-info {
+      font-size: 15px;
+      color: #d0d0dc;
+    }
+
+    .cart-info strong { color: #00b06f; }
+
+    .checkout-btn {
+      padding: 11px 22px;
+      border: none;
+      border-radius: 10px;
+      background: #00b06f;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .checkout-btn:disabled {
+      background: #3a3a46;
+      color: #888;
+      cursor: not-allowed;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 20;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      background: #1b1b20;
+      border: 1px solid #2a2a32;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-box h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .modal-box p {
+      margin: 0 0 18px;
+      color: #a0a0b0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #2a2a32;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .notice {
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: #1e1a14;
+      border: 1px solid #4a3b1c;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #d6b46c;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
-  <h1>Крестики-нолики</h1>
-  <div id="status">Ход: X</div>
-  <div id="board"></div>
-  <button id="reset">Новая игра</button>
+
+  <header>
+    <div class="logo">♦ Robux Shop</div>
+    <span class="badge">Демо-макет</span>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Пополнение Robux</h1>
+      <p>Учебный интерфейс магазина без реальной оплаты</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="notice">
+      Это статическая демонстрация вёрстки для учебного проекта.
+      Она не связана с Roblox и не выполняет реальные покупки.
+      Официальная покупка Robux доступна только в аккаунте Roblox.
+    </div>
+  </div>
+
+  <div class="cart-bar">
+    <div class="cart-info">
+      В корзине: <strong id="cart-count">0</strong> · <strong id="cart-total">0 ₽</strong>
+    </div>
+    <button class="checkout-btn" id="checkout" disabled>Оформить</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <h2>Демо-режим</h2>
+      <p id="modal-text"></p>
+      <button class="close-btn" id="close">Понятно</button>
+    </div>
+  </div>
 
   <script>
-    const boardEl = document.getElementById('board');
-    const statusEl = document.getElementById('status');
-    const resetBtn = document.getElementById('reset');
-
-    const WIN_COMBOS = [
-      [0,1,2], [3,4,5], [6,7,8], // строки
-      [0,3,6], [1,4,7], [2,5,8], // столбцы
-      [0,4,8], [2,4,6]           // диагонали
+    const PACKS = [
+      { amount: 80,    price: 99,   bonus: '' },
+      { amount: 400,   price: 449,  bonus: '+40 бонус' },
+      { amount: 800,   price: 849,  bonus: '+80 бонус' },
+      { amount: 1700,  price: 1699, bonus: '+170 бонус' },
+      { amount: 4500,  price: 4299, bonus: '+450 бонус' },
+      { amount: 10000, price: 8999, bonus: '+1000 бонус' }
     ];
 
-    let board, currentPlayer, gameOver;
+    let cart = [];
 
-    function init() {
-      board = Array(9).fill('');
-      currentPlayer = 'X';
-      gameOver = false;
-      statusEl.textContent = 'Ход: X';
-      renderBoard();
-    }
+    const gridEl = document.getElementById('grid');
+    const countEl = document.getElementById('cart-count');
+    const totalEl = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout');
+    const modal = document.getElementById('modal');
+    const modalText = document.getElementById('modal-text');
 
-    function renderBoard() {
-      boardEl.innerHTML = '';
-      for (let i = 0; i < 9; i++) {
-        const cell = document.createElement('button');
-        cell.className = 'cell';
-        cell.textContent = board[i];
-        if (board[i]) {
-          cell.classList.add(board[i].toLowerCase());
-          cell.disabled = true;
-        }
-        cell.addEventListener('click', () => makeMove(i));
-        boardEl.appendChild(cell);
-      }
-    }
+    function renderPacks() {
+      gridEl.innerHTML = '';
+      PACKS.forEach((pack, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            <div class="robux-icon"><span>R$</span></div>
+            <div class="amount">${pack.amount.toLocaleString('ru-RU')} R$</div>
+            <div class="bonus">${pack.bonus || '&nbsp;'}</div>
+          </div>
+          <div>
+            <div class="price">${pack.price.toLocaleString('ru-RU')} ₽</div>
+            <button class="buy-btn" data-index="${index}">В корзину</button>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
 
-    function makeMove(index) {
-      if (gameOver || board[index]) return;
-
-      board[index] = currentPlayer;
-
-      const result = checkResult();
-      if (result) {
-        gameOver = true;
-        highlightWin(result.combo);
-        statusEl.textContent = result.winner
-          ? `Победил: ${result.winner}!`
-          : 'Ничья!';
-        disableAll();
-        return;
-      }
-
-      currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-      statusEl.textContent = `Ход: ${currentPlayer}`;
-      renderBoard();
-    }
-
-    function checkResult() {
-      for (const combo of WIN_COMBOS) {
-        const [a, b, c] = combo;
-        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-          return { winner: board[a], combo };
-        }
-      }
-      if (board.every(cell => cell !== '')) {
-        return { winner: null, combo: null };
-      }
-      return null;
-    }
-
-    function highlightWin(combo) {
-      if (!combo) return;
-      const cells = boardEl.querySelectorAll('.cell');
-      renderBoard();
-      const updatedCells = boardEl.querySelectorAll('.cell');
-      combo.forEach(i => updatedCells[i].classList.add('win'));
-    }
-
-    function disableAll() {
-      boardEl.querySelectorAll('.cell').forEach(cell => {
-        cell.disabled = true;
+      gridEl.querySelectorAll('.buy-btn').forEach(btn => {
+        btn.addEventListener('click', () => addToCart(Number(btn.dataset.index)));
       });
     }
 
-    resetBtn.addEventListener('click', init);
+    function addToCart(index) {
+      cart.push(PACKS[index]);
+      updateCart();
+    }
 
-    init();
+    function updateCart() {
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      countEl.textContent = cart.length;
+      totalEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
+      checkoutBtn.disabled = cart.length === 0;
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      modalText.textContent =
+        'Вы выбрали пакетов: ' + cart.length +
+        ' на сумму ' + cart.reduce((s, i) => s + i.price, 0).toLocaleString('ru-RU') +
+        ' ₽. Но это учебный макет — реальная оплата и выдача Robux не подключены.';
+      modal.classList.add('open');
+    });
+
+    document.getElementById('close').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    renderPacks();
+    updateCart();
   </script>
 </body>
 </html>
